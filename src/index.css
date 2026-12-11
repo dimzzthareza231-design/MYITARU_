@@ -1,0 +1,343 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Legacy brand tokens (dipertahankan untuk kompatibilitas) */
+  --color-primary-blue: #0066CC;
+  --color-primary-blue-hover: #0052a3;
+  --color-secondary-gray: #f3f4f6;
+  --color-midnight: #0f172a;
+  --color-midnight-light: #1e293b;
+
+  /* ===== Design tokens: warna semantik (light; dioverride di .dark) ===== */
+  --color-brand: #2563eb;          /* blue-600 — aksi utama, kontras 5.2:1 pada putih */
+  --color-brand-hover: #1d4ed8;    /* blue-700 */
+  --color-brand-soft: #eff6ff;     /* blue-50 */
+  --color-brand-fg: #ffffff;
+  --color-accent: #c9a94e;         /* emas MYITARU (dekoratif, bukan teks kecil) */
+  --color-accent-strong: #8a6d1f;  /* emas gelap — aman untuk teks di latar terang */
+  --color-accent-soft: #e8d49e;
+
+  --color-canvas: #f8fafc;         /* latar halaman */
+  --color-surface: #ffffff;        /* kartu, modal */
+  --color-surface-muted: #f1f5f9;  /* header modal, kontrol sekunder */
+  --color-line: #e2e8f0;           /* border default */
+  --color-line-strong: #cbd5e1;
+  --color-ink: #0f172a;            /* teks utama */
+  --color-ink-muted: #475569;      /* teks sekunder (slate-600, 7.5:1) */
+  --color-ink-subtle: #64748b;     /* teks tersier (slate-500, 4.8:1) */
+
+  --color-shell: #08121e;          /* navbar gelap */
+  --color-shell-raised: #0b1728;   /* dropdown navbar */
+
+  --color-success: #059669;
+  --color-warning: #b45309;
+  --color-danger: #e11d48;
+  --color-info: #0891b2;
+  --color-focus: #3b82f6;
+
+  /* ===== Radius ===== */
+  --radius-control: 0.75rem;       /* tombol, input (rounded-xl) */
+  --radius-card: 1rem;             /* kartu (rounded-2xl) */
+  --radius-panel: 1.5rem;          /* panel besar / modal hero (rounded-3xl) */
+
+  /* ===== Bayangan ===== */
+  --shadow-card: 0 1px 2px 0 rgb(15 23 42 / 0.05), 0 1px 3px 0 rgb(15 23 42 / 0.06);
+  --shadow-raised: 0 4px 12px -2px rgb(15 23 42 / 0.10), 0 2px 4px -2px rgb(15 23 42 / 0.06);
+  --shadow-overlay: 0 24px 60px -12px rgb(2 6 23 / 0.55);
+
+  /* ===== Ukuran sentuh minimum ===== */
+  --spacing-touch: 2.5rem;         /* 40px — dipakai via min-h-touch / min-w-touch / size-touch */
+}
+
+/* Token mode gelap: Tailwind v4 membaca var(--color-*) saat runtime, jadi cukup
+   override variabelnya di bawah .dark (toggle tema di HospitalContext). */
+.dark {
+  color-scheme: dark;
+  --color-brand: #3b82f6;
+  --color-brand-hover: #60a5fa;
+  --color-brand-soft: rgb(30 58 138 / 0.35);
+  --color-accent-strong: #e8d49e;
+  --color-canvas: #071322;
+  --color-surface: #0f172a;
+  --color-surface-muted: #1e293b;
+  --color-line: #1e293b;
+  --color-line-strong: #334155;
+  --color-ink: #f1f5f9;
+  --color-ink-muted: #cbd5e1;
+  --color-ink-subtle: #94a3b8;
+  --color-focus: #60a5fa;
+  --shadow-card: 0 1px 2px 0 rgb(0 0 0 / 0.4);
+  --shadow-raised: 0 8px 24px -4px rgb(0 0 0 / 0.5);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    /* Jaring pengaman: cegah scroll horizontal halaman tanpa membuat scroll
+       container baru (overflow: clip tidak merusak position: sticky). */
+    overflow-x: clip;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Cincin fokus konsisten untuk navigasi keyboard (tidak muncul saat klik mouse). */
+  :where(a, button, input, select, textarea, summary, [tabindex]:not([tabindex="-1"]), [role="button"], [role="switch"], [role="tab"], [role="option"]):focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  summary {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+}
+
+/* Tautan "lewati ke konten" — tersembunyi sampai difokuskan dengan keyboard. */
+@utility skip-link {
+  @apply sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[300] focus:px-4 focus:py-2.5 focus:rounded-xl focus:bg-brand focus:text-brand-fg focus:font-semibold focus:shadow-raised;
+}
+
+.font-mono,
+.tabular-nums {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Kelas komponen ada di layer "components" agar utilitas Tailwind (mis. `hidden`,
+   `w-full`, `pl-10`) tetap bisa menimpanya. */
+@layer components {
+  .btn-primary {
+    @apply min-h-touch px-4 py-2 bg-brand text-brand-fg rounded-control font-semibold hover:bg-brand-hover active:scale-[0.98] transition-all flex items-center justify-center gap-2 shadow-xs cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply min-h-touch px-4 py-2 bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200 rounded-control font-semibold hover:bg-slate-200 dark:hover:bg-slate-700 active:scale-[0.98] transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed;
+  }
+
+  .card {
+    @apply bg-surface text-ink rounded-card shadow-card border border-line transition-all;
+  }
+
+  .input-field {
+    @apply w-full min-h-touch px-4 py-2.5 rounded-control border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900/90 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 dark:focus:border-blue-400 transition-all;
+  }
+
+  /* Ikon-tombol dengan area sentuh minimum 40x40px */
+  .icon-btn {
+    @apply inline-flex items-center justify-center size-touch shrink-0 rounded-control transition-colors;
+  }
+
+  /* Bungkus tabel lebar agar menggulir horizontal di dalam kartu, bukan halaman */
+  .table-scroll {
+    @apply w-full max-w-full overflow-x-auto overscroll-x-contain;
+    -webkit-overflow-scrolling: touch;
+  }
+  .table-scroll > table {
+    @apply min-w-full;
+  }
+}
+
+/* Custom Scrollbar */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.4);
+  border-radius: 10px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.7);
+}
+
+/* Print styles */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 10mm 12mm;
+  }
+
+  /* Reset all dark backgrounds and force clean black text on white paper */
+  html,
+  body,
+  #root,
+  .dark,
+  .dark body,
+  .dark #root,
+  .dark .bg-slate-900,
+  .dark .bg-slate-800,
+  .dark .bg-white {
+    background-color: #ffffff !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+    color-scheme: light !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* Hide app navigation chrome, buttons, sidebars, alerts */
+  .no-print,
+  nav,
+  aside,
+  .sidebar,
+  header.no-print,
+  footer.no-print,
+  button:not(.print-keep),
+  .action-buttons,
+  [data-sonner-toaster],
+  .fixed.inset-0:not(:has(.printable-hospital-doc)) {
+    display: none !important;
+  }
+
+  /* Allow modal container to flow naturally across printable pages */
+  [role="dialog"],
+  .fixed.inset-0:has(.printable-hospital-doc) {
+    position: static !important;
+    overflow: visible !important;
+    background: transparent !important;
+    backdrop-filter: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    max-height: none !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    height: auto !important;
+    box-shadow: none !important;
+  }
+
+  /* Document sheet formatting */
+  .printable-hospital-doc {
+    transform: none !important;
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-height: auto !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  /* Ensure footer and signatures inside printable hospital document are VISIBLE */
+  .printable-hospital-doc footer {
+    display: block !important;
+  }
+
+  /* Avoid awkward page breaks */
+  section,
+  tr,
+  img,
+  h1,
+  h2,
+  h3,
+  .printable-hospital-doc footer {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  /* Links without underlines */
+  a {
+    color: inherit !important;
+    text-decoration: none !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+}
+
+body.printing {
+  background: white;
+}
+
+/* Animations */
+@keyframes fade-in-up {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.6s ease-out forwards;
+}
+
+.animation-delay-100 { animation-delay: 100ms; }
+.animation-delay-200 { animation-delay: 200ms; }
+.animation-delay-300 { animation-delay: 300ms; }
+
+/* Running Announcement Marquee */
+@keyframes marquee {
+  0% {
+    transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+.animate-marquee {
+  display: inline-block;
+  white-space: nowrap;
+  animation: marquee 26s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+.dark ::-webkit-scrollbar-track { background: #0f172a; }
+.dark ::-webkit-scrollbar-thumb { background: #334155; }
+
+/* Targeted smooth transitions for interactive elements without layout lag */
+a, button, input, select, textarea, .card, .btn-primary, .btn-secondary {
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  transition-duration: 150ms;
+}
+
+/* Hormati preferensi pengguna untuk mengurangi gerakan (vestibular / motion sickness). */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .animate-marquee {
+    animation: none !important;
+    transform: none !important;
+    white-space: normal;
+  }
+}
