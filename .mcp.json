@@ -1,0 +1,21 @@
+{
+  "mcpServers": {
+    "serena": {
+      "command": "bash",
+      "args": [
+        "scripts/mcp/serena.sh",
+        "start-mcp-server",
+        "--context",
+        "claude-code",
+        "--agent-interface",
+        "tools",
+        "--project",
+        "."
+      ]
+    },
+    "context-mode": {
+      "command": "bash",
+      "args": ["scripts/mcp/context-mode.sh", "server", "--agent", "claude-code"]
+    }
+  }
+}
