@@ -54,7 +54,7 @@
     "jspdf": "^4.2.1",
     "jsqr": "^1.4.0",
     "lucide-react": "^1.78.0",
-    "motion": "^14.14.0",
+    "motion": "^15.0.2",
     "qrcode": "^1.5.4",
     "qrcode.react": "^4.2.0",
     "react": "^19.3.1",
