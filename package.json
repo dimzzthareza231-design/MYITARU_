@@ -47,7 +47,7 @@
   "dependencies": {
     "@google/genai": "^3.3.0",
     "dotenv": "^18.0.10",
-    "express": "^4.22.3",
+    "express": "^5.3.0",
     "express-rate-limit": "^8.7.5",
     "firebase": "^13.4.0",
     "html2canvas-pro": "^2.6.4",
@@ -68,7 +68,7 @@
     "@cloudflare/workers-types": "^5.20261123.1",
     "@firebase/eslint-plugin-security-rules": "^0.0.2",
     "@tailwindcss/vite": "^4.3.5",
-    "@types/express": "^4.17.21",
+    "@types/express": "^5.0.6",
     "@types/node": "^26.6.11",
     "@types/qrcode": "^1.5.6",
     "@types/react": "^19.3.0",
