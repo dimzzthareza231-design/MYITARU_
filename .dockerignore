@@ -1,0 +1,15 @@
+node_modules
+dist
+.git
+.gitignore
+*.log
+backend/data
+**/__pycache__
+.pytest_cache
+.venv
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+MYITARU_FULL_PROMPT.md
