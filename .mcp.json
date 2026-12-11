@@ -1,0 +1,21 @@
+{
+  "mcpServers": {
+    "serena": {
+      "command": "serena",
+      "args": [
+        "start-mcp-server",
+        "--context",
+        "claude-code",
+        "--project",
+        "."
+      ]
+    },
+    "context-mode": {
+      "command": "bash",
+      "args": [
+        "-c",
+        "export PATH=\"/root/.local/node24/bin:/root/.local/bin:$PATH\"; exec \"/root/.local/node24/bin/npx\" -y context-mode@2.2.4 server"
+      ]
+    }
+  }
+}
