@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0B3D91" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="MYITARU" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/pwa-192x192.png" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <script>
+      // Ensure window.fetch has both getter and setter so polyfills and wrappers can attach safely
+      (function () {
+        try {
+          var origFetch = typeof window !== 'undefined' && window.fetch ? window.fetch.bind(window) : undefined;
+          var currentFetch = origFetch;
+          Object.defineProperty(window, 'fetch', {
+            get: function () {
+              return currentFetch;
+            },
+            set: function (fn) {
+              currentFetch = fn;
+            },
+            configurable: true,
+            enumerable: true
+          });
+        } catch (e) {
+          // Silently continue if environment disallows redefining fetch
+        }
+      })();
+    </script>
+    <!-- TODO: ganti SITE_URL (https://myitaru-public.myappv1.workers.dev) bila domain resmi sudah tersedia;
+         perbarui juga public/robots.txt dan public/sitemap.xml. -->
+    <title>MYITARU — Jadwal Dokter, Pendaftaran Online &amp; Cek Antrean Pasien</title>
+    <meta name="description" content="Situs resmi pasien MYITARU: lihat jadwal dokter, daftar poliklinik secara online, cek nomor antrean, dan akses Aplikasi Pasien dari ponsel." />
+    <meta name="color-scheme" content="light" />
+    <link rel="canonical" href="https://myitaru-public.myappv1.workers.dev/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:site_name" content="MYITARU" />
+    <meta property="og:title" content="MYITARU — Jadwal Dokter, Pendaftaran Online &amp; Cek Antrean" />
+    <meta property="og:description" content="Lihat jadwal dokter, daftar poliklinik secara online, dan pantau nomor antrean Anda dari ponsel." />
+    <meta property="og:url" content="https://myitaru-public.myappv1.workers.dev/" />
+    <meta property="og:image" content="https://myitaru-public.myappv1.workers.dev/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Gedung MYITARU" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="MYITARU — Jadwal Dokter, Pendaftaran Online &amp; Cek Antrean" />
+    <meta name="twitter:description" content="Lihat jadwal dokter, daftar poliklinik secara online, dan pantau nomor antrean Anda dari ponsel." />
+    <meta name="twitter:image" content="https://myitaru-public.myappv1.workers.dev/og-image.jpg" />
+    <!-- TODO: lengkapi address, telephone, dan sameAs dengan data resmi rumah sakit. -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Hospital",
+        "name": "MYITARU",
+        "url": "https://myitaru-public.myappv1.workers.dev/",
+        "logo": "https://myitaru-public.myappv1.workers.dev/logo-myitaru.png",
+        "image": "https://myitaru-public.myappv1.workers.dev/og-image.jpg",
+        "description": "Situs resmi pasien MYITARU untuk jadwal dokter, pendaftaran poliklinik online, dan cek nomor antrean."
+      }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  </head>
+  <body class="bg-slate-50 text-slate-900 antialiased min-h-screen font-sans selection:bg-blue-500/20">
+    <div id="root"></div>
+    <script type="module" src="/src/main.public.tsx"></script>
+  </body>
+</html>

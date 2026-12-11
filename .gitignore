@@ -1,0 +1,13 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+dev-dist
+!.env.cloudflare
+.wrangler/
+.dev.vars*
+.secrets.cloudflare.*.json
